@@ -1,0 +1,575 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>ChismeBox – Prepa 12</title>
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Nunito:wght@400;600;700;900&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --verde: #87C21B;
+      --verde-dark: #6fa015;
+      --verde-light: #eef8d7;
+      --bg: #f0f4ea;
+      --card: #ffffff;
+      --text: #222;
+      --muted: #777;
+      --shadow: 0 4px 20px rgba(135,194,27,0.12);
+    }
+
+    * { margin:0; padding:0; box-sizing:border-box; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: 'Nunito', sans-serif;
+      min-height: 100vh;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--verde);
+      padding: 28px 20px 22px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    header::before {
+      content:'';
+      position:absolute;
+      inset:0;
+      background: repeating-linear-gradient(
+        45deg,
+        transparent,
+        transparent 18px,
+        rgba(255,255,255,0.07) 18px,
+        rgba(255,255,255,0.07) 36px
+      );
+    }
+
+    header h1 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: clamp(1.8rem, 6vw, 3rem);
+      color: white;
+      letter-spacing: 2px;
+      position: relative;
+    }
+
+    header p {
+      color: rgba(255,255,255,0.88);
+      font-size: 1rem;
+      font-weight: 600;
+      margin-top: 4px;
+      position: relative;
+    }
+
+    /* ── LAYOUT ── */
+    .container {
+      width: 90%;
+      max-width: 800px;
+      margin: 32px auto;
+    }
+
+    /* ── CARD NUEVA PUBLICACIÓN ── */
+    .nuevo-chisme {
+      background: var(--card);
+      padding: 24px;
+      border-radius: 20px;
+      margin-bottom: 28px;
+      box-shadow: var(--shadow);
+      border: 2px solid transparent;
+      transition: border-color .3s;
+    }
+
+    .nuevo-chisme:focus-within {
+      border-color: var(--verde);
+    }
+
+    .nuevo-chisme h2 {
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.5rem;
+      letter-spacing: 1.5px;
+      color: var(--verde-dark);
+      margin-bottom: 4px;
+    }
+
+    textarea, input[type="text"] {
+      width: 100%;
+      border: none;
+      outline: none;
+      font-size: 1rem;
+      font-family: 'Nunito', sans-serif;
+      padding: 12px 14px;
+      background: var(--verde-light);
+      border-radius: 12px;
+      margin-top: 12px;
+      color: var(--text);
+      transition: background .2s;
+    }
+
+    textarea { min-height: 110px; resize: none; }
+
+    textarea:focus, input[type="text"]:focus {
+      background: #dff5af;
+    }
+
+    /* ── BOTONES ── */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 14px;
+      background: var(--verde);
+      color: white;
+      border: none;
+      padding: 11px 20px;
+      border-radius: 50px;
+      cursor: pointer;
+      font-family: 'Nunito', sans-serif;
+      font-size: .95rem;
+      font-weight: 700;
+      transition: background .25s, transform .15s;
+    }
+
+    .btn:hover {
+      background: var(--verde-dark);
+      transform: translateY(-2px);
+    }
+
+    .btn:active { transform: translateY(0); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--verde-dark);
+      border: 2px solid var(--verde);
+    }
+
+    .btn-outline:hover {
+      background: var(--verde-light);
+      transform: translateY(-2px);
+    }
+
+    .extra-opciones {
+      display: flex;
+      gap: 10px;
+      margin-top: 14px;
+      flex-wrap: wrap;
+    }
+
+    /* ── FORM ENCUESTA ── */
+    .form-encuesta {
+      display: none;
+      margin-top: 20px;
+      padding: 18px;
+      background: var(--verde-light);
+      border-radius: 14px;
+      animation: fadeIn .3s ease;
+    }
+
+    .form-encuesta h3 {
+      font-family: 'Bebas Neue', sans-serif;
+      letter-spacing: 1.5px;
+      color: var(--verde-dark);
+      font-size: 1.2rem;
+      margin-bottom: 2px;
+    }
+
+    /* ── LISTA DE PUBLICACIONES ── */
+    .chismes {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── CARD ── */
+    .chisme {
+      background: var(--card);
+      padding: 22px;
+      border-radius: 20px;
+      box-shadow: var(--shadow);
+      animation: slideUp .35s ease both;
+    }
+
+    @keyframes slideUp {
+      from { opacity:0; transform: translateY(20px); }
+      to   { opacity:1; transform: translateY(0); }
+    }
+
+    @keyframes fadeIn {
+      from { opacity:0; }
+      to   { opacity:1; }
+    }
+
+    .anonimo {
+      font-weight: 900;
+      font-size: .85rem;
+      color: var(--verde);
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 8px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .anonimo .badge {
+      background: var(--verde-light);
+      color: var(--verde-dark);
+      padding: 2px 10px;
+      border-radius: 50px;
+      font-size: .78rem;
+    }
+
+    .chisme-texto {
+      font-size: 1rem;
+      line-height: 1.65;
+      color: #333;
+    }
+
+    /* ── ENCUESTA ── */
+    .encuesta {
+      margin-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .opcion {
+      background: var(--verde-light);
+      padding: 12px 16px;
+      border-radius: 12px;
+      cursor: pointer;
+      font-weight: 700;
+      transition: background .2s, transform .15s;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .opcion::after {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      background: rgba(135,194,27,0.25);
+      width: var(--pct, 0%);
+      transition: width .4s ease;
+      border-radius: 12px;
+      z-index: 0;
+    }
+
+    .opcion span, .opcion .label { position: relative; z-index: 1; }
+
+    .opcion:hover { background: #dff5af; transform: translateX(4px); }
+
+    .opcion .votos {
+      font-size: .85rem;
+      background: var(--verde);
+      color: white;
+      padding: 2px 10px;
+      border-radius: 50px;
+    }
+
+    .total-votos {
+      font-size: .8rem;
+      color: var(--muted);
+      margin-top: 6px;
+      text-align: right;
+    }
+
+    /* ── FOOTER ── */
+    .footer {
+      text-align: center;
+      padding: 24px 20px;
+      color: var(--muted);
+      font-size: .9rem;
+    }
+
+    /* ── FAB CAMPANA ── */
+    .info-toggle {
+      position: fixed;
+      bottom: 82px;
+      right: 18px;
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: var(--verde);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      box-shadow: 0 4px 14px rgba(135,194,27,0.4);
+      transition: transform .25s, background .25s;
+      z-index: 1001;
+    }
+
+    .info-toggle:hover { transform: scale(1.12); background: var(--verde-dark); }
+
+    /* ── INFO BOX ── */
+    .info-box {
+      position: fixed;
+      bottom: 152px;
+      right: 18px;
+      width: 310px;
+      max-height: 400px;
+      overflow-y: auto;
+      background: white;
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 30px rgba(0,0,0,0.18);
+      z-index: 1000;
+      display: none;
+      animation: fadeIn .25s ease;
+    }
+
+    .info-header {
+      background: var(--verde);
+      color: white;
+      padding: 10px 14px;
+      border-radius: 10px;
+      text-align: center;
+      margin-bottom: 14px;
+      font-family: 'Bebas Neue', sans-serif;
+      font-size: 1.2rem;
+      letter-spacing: 2px;
+    }
+
+    .info-box p {
+      line-height: 1.65;
+      color: #444;
+      font-size: .92rem;
+    }
+
+    /* ── INSTAGRAM FAB ── */
+    .instagram-btn {
+      position: fixed;
+      bottom: 18px;
+      right: 18px;
+      background: var(--verde);
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 14px rgba(135,194,27,0.4);
+      transition: transform .25s, background .25s;
+      z-index: 1000;
+      text-decoration: none;
+    }
+
+    .instagram-btn:hover { transform: scale(1.12); background: var(--verde-dark); }
+
+    /* ── EMPTY STATE ── */
+    .empty-state {
+      text-align: center;
+      padding: 40px 20px;
+      color: var(--muted);
+    }
+
+    .empty-state .icon { font-size: 3rem; margin-bottom: 10px; }
+    .empty-state p { font-weight: 600; }
+
+    @media(max-width:600px){
+      .info-box { width:90%; right:5%; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <h1>¿Qué le hace falta a la P12?</h1>
+  <p>Cuéntanos de forma anónima 👇</p>
+</header>
+
+<div class="container">
+
+  <!-- NUEVA PUBLICACIÓN -->
+  <div class="nuevo-chisme">
+    <h2>Escribe aquí</h2>
+
+    <textarea id="textoChisme" placeholder="Cuenta qué le hace falta a la Prepa 12…"></textarea>
+
+    <div style="display:flex; gap:10px; flex-wrap:wrap;">
+      <button class="btn" onclick="publicarChisme()">✉️ Publicar</button>
+    </div>
+
+    <div class="extra-opciones">
+      <button class="btn btn-outline" onclick="mostrarEncuesta()">📊 Crear encuesta</button>
+    </div>
+
+    <div class="form-encuesta" id="formEncuesta">
+      <h3>Nueva Encuesta</h3>
+      <input type="text" id="preguntaEncuesta" placeholder="¿Cuál es tu pregunta?">
+      <input type="text" id="opcion1" placeholder="Opción 1">
+      <input type="text" id="opcion2" placeholder="Opción 2">
+      <button class="btn" style="margin-top:14px" onclick="crearEncuesta()">📢 Publicar encuesta</button>
+    </div>
+  </div>
+
+  <!-- LISTA -->
+  <div class="chismes" id="listaChismes">
+    <div class="empty-state" id="emptyState">
+      <div class="icon">🤫</div>
+      <p>Sé el primero en publicar algo…</p>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">🐸 © 2026 Somos_Renace-ADE 🐸</div>
+
+<!-- FAB CAMPANA -->
+<div class="info-toggle" onclick="toggleInfo()" title="¿Para qué sirve?">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 24 24">
+    <path d="M12 2C8.1 2 5 5.1 5 9v4.6l-1.7 2.6c-.3.5 0 1.1.6 1.1h16.2c.6 0 .9-.6.6-1.1L19 13.6V9c0-3.9-3.1-7-7-7zm0 20c1.4 0 2.5-1.1 2.5-2.5h-5C9.5 20.9 10.6 22 12 22z"/>
+  </svg>
+</div>
+
+<!-- INFO BOX -->
+<div class="info-box" id="infoBox">
+  <div class="info-header">¿Para qué sirve?</div>
+  <p>
+    Esta página fue creada por el equipo de <strong>Somos_Renace (ADE.)</strong>
+    con el propósito de conocer la opinión de los estudiantes y recopilar sus respuestas sobre la Prepa 12.
+    <br><br>
+    El objetivo es identificar mejoras dentro de la institución tomando en cuenta ideas y experiencias de los alumnos.
+    <br><br>
+    Con sus respuestas se analizan áreas como ambiente escolar, comunicación, actividades e instalaciones.
+    <br><br>
+    Gracias a la participación de todos, se pueden proponer cambios para mejorar la experiencia escolar.
+  </p>
+</div>
+
+<!-- INSTAGRAM -->
+<a href="https://www.instagram.com/somos_renace12?igsh=MW1iOWdhMm95djc5eA==" target="_blank" class="instagram-btn" title="Instagram">
+  <svg xmlns="http://www.w3.org/2000/svg" width="26" height="26" fill="white" viewBox="0 0 24 24">
+    <path d="M7.75 2C4.686 2 2 4.686 2 7.75v8.5C2 19.314 4.686 22 7.75 22h8.5C19.314 22 22 19.314 22 16.25v-8.5C22 4.686 19.314 2 16.25 2h-8.5zm0 2h8.5C18.21 4 20 5.79 20 7.75v8.5C20 18.21 18.21 20 16.25 20h-8.5C5.79 20 4 18.21 4 16.25v-8.5C4 5.79 5.79 4 7.75 4zm8.75 1a1.25 1.25 0 100 2.5 1.25 1.25 0 000-2.5zM12 7a5 5 0 100 10 5 5 0 000-10zm0 2a3 3 0 110 6 3 3 0 010-6z"/>
+  </svg>
+</a>
+
+<script>
+  let totalPublicaciones = 0;
+
+  function toggleInfo(){
+    const box = document.getElementById("infoBox");
+    box.style.display = box.style.display === "block" ? "none" : "block";
+  }
+
+  function quitarEmpty(){
+    const e = document.getElementById("emptyState");
+    if(e) e.remove();
+  }
+
+  // ── PUBLICAR ──
+  function publicarChisme(){
+    const texto = document.getElementById("textoChisme").value.trim();
+    if(!texto){ alert("Escribe algo 😭"); return; }
+
+    quitarEmpty();
+    totalPublicaciones++;
+
+    const lista = document.getElementById("listaChismes");
+    const card = document.createElement("div");
+    card.classList.add("chisme");
+
+    const hora = new Date().toLocaleTimeString("es-MX", {hour:'2-digit', minute:'2-digit'});
+
+    card.innerHTML = `
+      <div class="anonimo">
+        🕵️ Anónimo
+        <span class="badge">#${totalPublicaciones}</span>
+        <span class="badge" style="margin-left:auto;font-weight:400;color:#999">${hora}</span>
+      </div>
+      <div class="chisme-texto">${escapeHtml(texto)}</div>
+    `;
+
+    lista.prepend(card);
+    document.getElementById("textoChisme").value = "";
+  }
+
+  // ── ENCUESTA ──
+  function mostrarEncuesta(){
+    const form = document.getElementById("formEncuesta");
+    form.style.display = form.style.display === "block" ? "none" : "block";
+  }
+
+  function crearEncuesta(){
+    const pregunta = document.getElementById("preguntaEncuesta").value.trim();
+    const o1 = document.getElementById("opcion1").value.trim();
+    const o2 = document.getElementById("opcion2").value.trim();
+
+    if(!pregunta || !o1 || !o2){ alert("Completa todo 😅"); return; }
+
+    quitarEmpty();
+
+    const lista = document.getElementById("listaChismes");
+    const card = document.createElement("div");
+    card.classList.add("chisme");
+
+    const votos = [0, 0];
+
+    card.innerHTML = `
+      <div class="anonimo">📊 Encuesta</div>
+      <div class="chisme-texto" style="font-weight:700;font-size:1.05rem;margin-bottom:8px">${escapeHtml(pregunta)}</div>
+      <div class="encuesta">
+        <div class="opcion" data-idx="0" onclick="votar(this, [0,1])">
+          <span class="label">${escapeHtml(o1)}</span>
+          <span class="votos">0</span>
+        </div>
+        <div class="opcion" data-idx="1" onclick="votar(this, [0,1])">
+          <span class="label">${escapeHtml(o2)}</span>
+          <span class="votos">0</span>
+        </div>
+      </div>
+      <div class="total-votos">0 votos en total</div>
+    `;
+
+    lista.prepend(card);
+
+    // limpiar form
+    ["preguntaEncuesta","opcion1","opcion2"].forEach(id => document.getElementById(id).value = "");
+    document.getElementById("formEncuesta").style.display = "none";
+  }
+
+  function votar(el, idxArr){
+    const encuesta = el.closest(".chisme");
+    const opciones = encuesta.querySelectorAll(".opcion");
+    const totalEl = encuesta.querySelector(".total-votos");
+
+    // incrementar este
+    const vSpan = el.querySelector(".votos");
+    vSpan.textContent = parseInt(vSpan.textContent) + 1;
+
+    // recalcular porcentajes
+    const counts = Array.from(opciones).map(o => parseInt(o.querySelector(".votos").textContent));
+    const total = counts.reduce((a,b) => a+b, 0);
+
+    opciones.forEach((o, i) => {
+      const pct = total > 0 ? Math.round(counts[i]/total*100) : 0;
+      o.style.setProperty('--pct', pct + '%');
+    });
+
+    totalEl.textContent = total + (total === 1 ? " voto en total" : " votos en total");
+  }
+
+  function escapeHtml(str){
+    return str.replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+  }
+
+  // Cerrar info-box al click fuera
+  document.addEventListener("click", function(e){
+    const box = document.getElementById("infoBox");
+    const toggle = document.querySelector(".info-toggle");
+    if(box.style.display === "block" && !box.contains(e.target) && !toggle.contains(e.target)){
+      box.style.display = "none";
+    }
+  });
+</script>
+
+</body>
+</html>
